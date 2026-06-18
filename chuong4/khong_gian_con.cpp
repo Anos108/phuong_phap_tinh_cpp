@@ -6,6 +6,11 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Khử Gauss ma trận A thành dạng tam giác trên (không hoán vị hàng)
+ * @param A Ma trận vuông cần khử
+ * @return Ma trận tam giác trên sau khử
+ */
 Matrix giaiGauss(Matrix A) {
     int n = static_cast<int>(A.size());
     for (int k = 0; k < n; ++k) {
@@ -17,6 +22,12 @@ Matrix giaiGauss(Matrix A) {
     return A;
 }
 
+/**
+ * Giải hệ tam giác trên Ax = b bằng thế ngược
+ * @param A Ma trận tam giác trên
+ * @param b Véc-tơ hệ số tự do
+ * @return Véc-tơ nghiệm x
+ */
 Vector giaiThayThe(const Matrix& A, Vector b) {
     int n = static_cast<int>(b.size());
     Vector x(n);
@@ -28,6 +39,12 @@ Vector giaiThayThe(const Matrix& A, Vector b) {
     return x;
 }
 
+/**
+ * Nhân ma trận với véc-tơ (tính Av)
+ * @param A Ma trận vuông cấp n
+ * @param v Véc-tơ cấp n
+ * @return Véc-tơ kết quả Av
+ */
 Vector nhanMaTran(const Matrix& A, const Vector& v) {
     int n = static_cast<int>(v.size());
     Vector r(n, 0.0);
@@ -36,6 +53,11 @@ Vector nhanMaTran(const Matrix& A, const Vector& v) {
     return r;
 }
 
+/**
+ * Tính chuẩn Euclidean (L2) của véc-tơ
+ * @param v Véc-tơ đầu vào
+ * @return ||v||_2
+ */
 double chuan2(const Vector& v) {
     double s = 0.0;
     for (double x : v) s += x * x;
@@ -47,6 +69,14 @@ struct KetQua {
     Vector vectorRieng;
 };
 
+/**
+ * Phương pháp lặp nghịch (Inverse iteration, tìm trị riêng gần giá trị mu)
+ * @param A Ma trận vuông
+ * @param mu Giá trị ước lượng trị riêng cần tìm
+ * @param v0 Véc-tơ khởi tạo
+ * @param maxIter Số lần lặp tối đa
+ * @return KetQua gồm trị riêng và vector riêng chuẩn hóa
+ */
 KetQua inverseIteration(Matrix A, double mu, Vector v0, int maxIter = 50) {
     int n = static_cast<int>(A.size());
     Matrix B = A;

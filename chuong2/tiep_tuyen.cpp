@@ -9,6 +9,15 @@ struct KetQuaNewton {
     bool thanhCong;
 };
 
+/**
+ * Phương pháp tiếp tuyến Newton-Raphson (lặp x_{n+1} = x_n - f(x_n)/f'(x_n))
+ * @param f Hàm số f(x) cần tìm nghiệm
+ * @param df Đạo hàm f'(x)
+ * @param x0 Giá trị khởi tạo ban đầu
+ * @param eps Ngưỡng sai số |f(x)| hoặc |x_{n+1} - x_n|
+ * @param maxIter Số lần lặp tối đa
+ * @return KetQuaNewton gồm nghiệm, số lần lặp và trạng thái hội tụ
+ */
 KetQuaNewton tiepTuyen(std::function<double(double)> f,
                        std::function<double(double)> df,
                        double x0, double eps = 1e-10, int maxIter = 50) {

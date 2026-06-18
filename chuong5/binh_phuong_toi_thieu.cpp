@@ -6,6 +6,11 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Chuyển vị ma trận
+ * @param A Ma trận m×n
+ * @return Ma trận chuyển vị A^T kích thước n×m
+ */
 Matrix chuyenVi(const Matrix& A) {
     int m = static_cast<int>(A.size());
     int n = static_cast<int>(A[0].size());
@@ -15,6 +20,12 @@ Matrix chuyenVi(const Matrix& A) {
     return At;
 }
 
+/**
+ * Nhân hai ma trận C = A·B
+ * @param A Ma trận m×p
+ * @param B Ma trận p×n
+ * @return Ma trận tích C kích thước m×n
+ */
 Matrix nhanMaTran(const Matrix& A, const Matrix& B) {
     int m = static_cast<int>(A.size());
     int n = static_cast<int>(B[0].size());
@@ -26,6 +37,12 @@ Matrix nhanMaTran(const Matrix& A, const Matrix& B) {
     return C;
 }
 
+/**
+ * Giải bài toán bình phương tối thiểu min||Vc - y||² qua phương trình chuẩn V^T V c = V^T y
+ * @param V Ma trận Vandermonde hoặc ma trận cơ sở
+ * @param y Véc-tơ giá trị quan sát
+ * @return Véc-tơ hệ số c tối ưu
+ */
 Vector giaiHeBinhPhuong(const Matrix& V, const Vector& y) {
     Matrix Vt = chuyenVi(V);
     Matrix A = nhanMaTran(Vt, V);
@@ -52,6 +69,13 @@ Vector giaiHeBinhPhuong(const Matrix& V, const Vector& y) {
     return x;
 }
 
+/**
+ * Xấp xỉ dữ liệu bằng đa thức bậc bac theo phương pháp bình phương tối thiểu
+ * @param x Mảng các điểm dữ liệu
+ * @param y Giá trị hàm tại các điểm dữ liệu
+ * @param bac Bậc đa thức xấp xỉ
+ * @return Véc-tơ hệ số đa thức [a0, a1, ..., a_bac]
+ */
 Vector xapXiDaThuc(const std::vector<double>& x, const std::vector<double>& y, int bac) {
     int m = static_cast<int>(x.size());
     Matrix V(m, Vector(bac + 1));
@@ -65,6 +89,12 @@ Vector xapXiDaThuc(const std::vector<double>& x, const std::vector<double>& y, i
     return giaiHeBinhPhuong(V, y);
 }
 
+/**
+ * Tính giá trị đa thức tại điểm xp từ hệ số
+ * @param coef Véc-tơ hệ số [a0, a1, ..., an]
+ * @param xp Điểm cần đánh giá
+ * @return Giá trị P(xp) = a0 + a1·xp + ... + an·xp^n
+ */
 double danhGiaDaThuc(const Vector& coef, double xp) {
     double s = 0.0, p = 1.0;
     for (double c : coef) {

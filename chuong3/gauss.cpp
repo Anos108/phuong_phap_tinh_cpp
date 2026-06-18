@@ -6,11 +6,16 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Phương pháp Gauss có chọn phần tử trội (khử Gauss rồi thế ngược giải Ax = b)
+ * @param A Ma trận hệ số (bị thay đổi trong quá trình khử)
+ * @param b Véc-tơ hệ số tự do (bị thay đổi trong quá trình khử)
+ * @return Véc-tơ nghiệm x
+ */
 Vector giaiGauss(Matrix A, Vector b) {
     int n = static_cast<int>(A.size());
 
     for (int k = 0; k < n; ++k) {
-        // Chọn phần tử trội
         int pivot = k;
         for (int i = k + 1; i < n; ++i) {
             if (std::fabs(A[i][k]) > std::fabs(A[pivot][k])) pivot = i;

@@ -4,7 +4,16 @@
 #include <iostream>
 #include <vector>
 
-// u_t = alpha * u_xx, 0 < x < L, u(0,t)=u(L,t)=0, u(x,0)=f(x)
+/**
+ * Phương pháp sai phân hữu hạn giải phương trình truyền nhiệt 1D u_t = α·u_xx
+ * @param alpha Hệ số khuếch tán nhiệt
+ * @param L Chiều dài miền không gian [0, L]
+ * @param T Thời gian tính đến
+ * @param nx Số điểm lưới theo trục x (gồm biên)
+ * @param nt Số bước thời gian
+ * @param dieuKienDau Hàm điều kiện đầu u(x, 0) = f(x)
+ * @return Ma trận nghiệm u[thời gian][vị trí]
+ */
 std::vector<std::vector<double>> saiPhanTruyenNhiet(
     double alpha, double L, double T,
     int nx, int nt,

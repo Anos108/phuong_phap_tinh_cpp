@@ -6,6 +6,14 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Phương pháp lặp Gauss-Seidel (dùng giá trị mới ngay khi tính được từng thành phần)
+ * @param A Ma trận hệ số
+ * @param b Véc-tơ hệ số tự do
+ * @param eps Ngưỡng sai số max|x_i^{k+1} - x_i^k|
+ * @param maxIter Số lần lặp tối đa
+ * @return Véc-tơ nghiệm xấp xỉ
+ */
 Vector lapGaussSeidel(const Matrix& A, const Vector& b,
                       double eps = 1e-8, int maxIter = 1000) {
     int n = static_cast<int>(b.size());

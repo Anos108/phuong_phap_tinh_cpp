@@ -6,6 +6,12 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Nhân ma trận với véc-tơ (tính Av)
+ * @param A Ma trận vuông cấp n
+ * @param v Véc-tơ cấp n
+ * @return Véc-tơ kết quả Av
+ */
 Vector nhanMaTran(const Matrix& A, const Vector& v) {
     int n = static_cast<int>(v.size());
     Vector r(n, 0.0);
@@ -14,6 +20,11 @@ Vector nhanMaTran(const Matrix& A, const Vector& v) {
     return r;
 }
 
+/**
+ * Tính chuẩn Euclidean (L2) của véc-tơ
+ * @param v Véc-tơ đầu vào
+ * @return ||v||_2 = sqrt(Σ v_i²)
+ */
 double chuan2(const Vector& v) {
     double s = 0.0;
     for (double x : v) s += x * x;
@@ -26,6 +37,14 @@ struct KetQuaTriRieng {
     int soLanLap;
 };
 
+/**
+ * Phương pháp lặp lũy thừa (Power iteration, tìm trị riêng có |λ| lớn nhất)
+ * @param A Ma trận vuông
+ * @param v0 Véc-tơ khởi tạo (không trực giao với vector riêng ứng)
+ * @param eps Ngưỡng sai số |λ^{k+1} - λ^k|
+ * @param maxIter Số lần lặp tối đa
+ * @return KetQuaTriRieng gồm trị riêng, vector riêng chuẩn hóa và số lần lặp
+ */
 KetQuaTriRieng powerIteration(const Matrix& A, Vector v0,
                               double eps = 1e-10, int maxIter = 1000) {
     int n = static_cast<int>(v0.size());

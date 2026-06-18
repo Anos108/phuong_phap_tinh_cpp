@@ -9,6 +9,15 @@ struct KetQuaChiaDoi {
     bool thanhCong;
 };
 
+/**
+ * Phương pháp chia đôi (liên tục chia đôi khoảng [a,b] cho đến khi đạt độ chính xác eps)
+ * @param f Hàm số f(x) cần tìm nghiệm
+ * @param a Điểm đầu khoảng chứa nghiệm (f(a)*f(b) < 0)
+ * @param b Điểm cuối khoảng chứa nghiệm
+ * @param eps Ngưỡng sai số cho phép (độ rộng khoảng hoặc |f(c)|)
+ * @param maxIter Số lần lặp tối đa
+ * @return KetQuaChiaDoi gồm nghiệm xấp xỉ, số lần lặp và trạng thái thành công
+ */
 KetQuaChiaDoi chiaDoi(std::function<double(double)> f, double a, double b,
                       double eps = 1e-8, int maxIter = 100) {
     if (f(a) * f(b) > 0) {
@@ -31,7 +40,7 @@ KetQuaChiaDoi chiaDoi(std::function<double(double)> f, double a, double b,
 }
 
 int main() {
-    auto f = [](double x) { return x * x * x - x - 2.0; };  // nghiệm ~ 1.521
+    auto f = [](double x) { return x * x * x - x - 2.0; };
 
     auto kq = chiaDoi(f, 1.0, 2.0);
     if (kq.thanhCong) {

@@ -2,6 +2,11 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * Lập bảng sai phân tiến từ các giá trị hàm tại các mốc đều nhau
+ * @param y Mảng giá trị hàm tại các mốc x_0, x_1, ..., x_{n-1}
+ * @return Bảng sai phân dạng tam giác n×n
+ */
 std::vector<std::vector<double>> bangSaiPhan(const std::vector<double>& y) {
     int n = static_cast<int>(y.size());
     std::vector<std::vector<double>> table(n, std::vector<double>(n));
@@ -15,6 +20,13 @@ std::vector<std::vector<double>> bangSaiPhan(const std::vector<double>& y) {
     return table;
 }
 
+/**
+ * Nội suy Newton (dùng bảng sai phân và đa thức Newton tiến)
+ * @param x Mảng các mốc nội suy (bước đều h = x[1]-x[0])
+ * @param y Giá trị hàm tại các mốc
+ * @param xp Điểm cần nội suy
+ * @return Giá trị xấp xỉ P(xp)
+ */
 double noiSuyNewton(const std::vector<double>& x, const std::vector<double>& y, double xp) {
     int n = static_cast<int>(x.size());
     auto table = bangSaiPhan(y);
@@ -34,7 +46,7 @@ double noiSuyNewton(const std::vector<double>& x, const std::vector<double>& y, 
 
 int main() {
     std::vector<double> x = {0, 1, 2, 3};
-    std::vector<double> y = {1, 4, 9, 16};  // x^2 + 1
+    std::vector<double> y = {1, 4, 9, 16};
 
     std::cout << "P(2.5) = " << noiSuyNewton(x, y, 2.5) << "\n";
     return 0;

@@ -4,6 +4,11 @@
 
 using Matrix = std::vector<std::vector<double>>;
 
+/**
+ * Phương pháp Gauss-Jordan (đưa ma trận mở rộng [A|b] về dạng [I|x])
+ * @param aug Ma trận mở rộng [A|b] kích thước n×(n+1)
+ * @return Ma trận sau khử, cột cuối chứa nghiệm x
+ */
 Matrix giaiGaussJordan(Matrix aug) {
     int n = static_cast<int>(aug.size());
     int m = static_cast<int>(aug[0].size());
@@ -22,7 +27,6 @@ Matrix giaiGaussJordan(Matrix aug) {
 }
 
 int main() {
-    // [A | b]
     Matrix aug = {
         {2, 1, -1, 8},
         {-3, -1, 2, -11},

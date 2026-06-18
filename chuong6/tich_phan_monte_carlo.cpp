@@ -4,6 +4,15 @@
 #include <iostream>
 #include <random>
 
+/**
+ * Tích phân Monte Carlo (lấy mẫu ngẫu nhiên đều trên [a,b] và ước lượng trung bình)
+ * @param f Hàm số cần tích phân
+ * @param a Cận dưới tích phân
+ * @param b Cận trên tích phân
+ * @param samples Số điểm mẫu ngẫu nhiên
+ * @param seed Hạt giống cho bộ sinh số ngẫu nhiên
+ * @return Giá trị xấp xỉ ∫f(x)dx ≈ (b-a) · mean(f(x_i))
+ */
 double tichPhanMonteCarlo(std::function<double(double)> f,
                           double a, double b, int samples, unsigned seed = 42) {
     std::mt19937 rng(seed);

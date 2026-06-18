@@ -3,8 +3,14 @@
 #include <functional>
 #include <iostream>
 
+/**
+ * Tích phân Gauss-Legendre 2 điểm mẫu (chính xác cho đa thức bậc ≤ 3)
+ * @param f Hàm số cần tích phân
+ * @param a Cận dưới tích phân
+ * @param b Cận trên tích phân
+ * @return Giá trị xấp xỉ ∫f(x)dx trên [a,b]
+ */
 double tichPhanGauss2(std::function<double(double)> f, double a, double b) {
-    // Gauss-Legendre 2 điểm trên [-1,1]
     const double x1 = -1.0 / std::sqrt(3.0);
     const double x2 = 1.0 / std::sqrt(3.0);
     const double w1 = 1.0, w2 = 1.0;
@@ -15,6 +21,13 @@ double tichPhanGauss2(std::function<double(double)> f, double a, double b) {
     return scale * (w1 * f(bienDoi(x1)) + w2 * f(bienDoi(x2)));
 }
 
+/**
+ * Tích phân Gauss-Legendre 3 điểm mẫu (chính xác cho đa thức bậc ≤ 5)
+ * @param f Hàm số cần tích phân
+ * @param a Cận dưới tích phân
+ * @param b Cận trên tích phân
+ * @return Giá trị xấp xỉ ∫f(x)dx trên [a,b]
+ */
 double tichPhanGauss3(std::function<double(double)> f, double a, double b) {
     const double nodes[] = {-std::sqrt(0.6), 0.0, std::sqrt(0.6)};
     const double weights[] = {5.0 / 9.0, 8.0 / 9.0, 5.0 / 9.0};

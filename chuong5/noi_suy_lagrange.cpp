@@ -2,6 +2,13 @@
 #include <iostream>
 #include <vector>
 
+/**
+ * Nội suy Lagrange (tính giá trị đa thức nội suy tại điểm xp)
+ * @param x Mảng các điểm mốc nội suy (đôi một khác nhau)
+ * @param y Giá trị hàm tại các điểm mốc
+ * @param xp Điểm cần nội suy
+ * @return Giá trị xấp xỉ P(xp)
+ */
 double noiSuyLagrange(const std::vector<double>& x, const std::vector<double>& y, double xp) {
     int n = static_cast<int>(x.size());
     double result = 0.0;

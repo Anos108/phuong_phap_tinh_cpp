@@ -7,6 +7,15 @@ struct Diem {
     double x, y;
 };
 
+/**
+ * Phương pháp Runge-Kutta bậc 4 (kết hợp 4 hệ số góc k1..k4 với trọng số chuẩn)
+ * @param f Hàm số f(x,y) trong phương trình vi phân y' = f(x,y)
+ * @param x0 Điểm ban đầu
+ * @param y0 Giá trị ban đầu y(x0)
+ * @param xEnd Điểm kết thúc
+ * @param n Số bước chia
+ * @return Danh sách các điểm (x_i, y_i) dọc theo nghiệm
+ */
 std::vector<Diem> rungeKutta4(std::function<double(double, double)> f,
                               double x0, double y0, double xEnd, int n) {
     double h = (xEnd - x0) / n;
@@ -26,7 +35,15 @@ std::vector<Diem> rungeKutta4(std::function<double(double, double)> f,
     return result;
 }
 
-// Hệ phương trình: y' = f(x, y) với y là vector
+/**
+ * Phương pháp Runge-Kutta bậc 4 cho hệ phương trình vi phân y' = f(x, y)
+ * @param f Hàm vector f(x,y) trả về đạo hàm của từng thành phần
+ * @param x0 Điểm ban đầu
+ * @param y0 Véc-tơ giá trị ban đầu
+ * @param xEnd Điểm kết thúc
+ * @param n Số bước chia
+ * @return Danh sách các véc-tơ nghiệm y tại từng bước
+ */
 std::vector<std::vector<double>> rungeKutta4He(
     std::function<std::vector<double>(double, const std::vector<double>&)> f,
     double x0, const std::vector<double>& y0, double xEnd, int n) {
@@ -61,7 +78,6 @@ int main() {
     auto pts = rungeKutta4(f, 0, 1, 1, 10);
     std::cout << "RK4 y(1) ≈ " << pts.back().y << " (dung: e)\n";
 
-    // y'' + y = 0  =>  y1' = y2, y2' = -y1
     auto fHe = [](double x, const std::vector<double>& y) {
         (void)x;
         return std::vector<double>{y[1], -y[0]};

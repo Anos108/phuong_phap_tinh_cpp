@@ -9,6 +9,15 @@ struct KetQuaDayCung {
     bool thanhCong;
 };
 
+/**
+ * Phương pháp dây cung (xấp xỉ đạo hàm bằng sai phân, không cần f'(x))
+ * @param f Hàm số f(x) cần tìm nghiệm
+ * @param x0 Điểm khởi tạo thứ nhất
+ * @param x1 Điểm khởi tạo thứ hai
+ * @param eps Ngưỡng sai số |f(x)| hoặc |x_{n+1} - x_n|
+ * @param maxIter Số lần lặp tối đa
+ * @return KetQuaDayCung gồm nghiệm, số lần lặp và trạng thái hội tụ
+ */
 KetQuaDayCung dayCung(std::function<double(double)> f,
                       double x0, double x1,
                       double eps = 1e-10, int maxIter = 50) {

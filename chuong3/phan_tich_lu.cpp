@@ -5,6 +5,13 @@
 using Matrix = std::vector<std::vector<double>>;
 using Vector = std::vector<double>;
 
+/**
+ * Phân tích LU kiểu Doolittle (A = L·U, L đường chéo chính bằng 1)
+ * @param A Ma trận vuông cần phân tích
+ * @param L Ma trận tam giác dưới đầu ra
+ * @param U Ma trận tam giác trên đầu ra
+ * @return Không trả về giá trị; kết quả ghi vào L và U
+ */
 void phanTichLU(const Matrix& A, Matrix& L, Matrix& U) {
     int n = static_cast<int>(A.size());
     L.assign(n, Vector(n, 0.0));
@@ -26,6 +33,12 @@ void phanTichLU(const Matrix& A, Matrix& L, Matrix& U) {
     }
 }
 
+/**
+ * Giải hệ tam giác dưới Ly = b bằng thế xuôi
+ * @param L Ma trận tam giác dưới
+ * @param b Véc-tơ hệ số tự do
+ * @return Véc-tơ nghiệm trung gian y
+ */
 Vector giaiTamGiacDuoi(const Matrix& L, const Vector& b) {
     int n = static_cast<int>(b.size());
     Vector y(n);
@@ -37,6 +50,12 @@ Vector giaiTamGiacDuoi(const Matrix& L, const Vector& b) {
     return y;
 }
 
+/**
+ * Giải hệ tam giác trên Ux = y bằng thế ngược
+ * @param U Ma trận tam giác trên
+ * @param y Véc-tơ trung gian từ bước giải Ly = b
+ * @return Véc-tơ nghiệm x
+ */
 Vector giaiTamGiacTren(const Matrix& U, const Vector& y) {
     int n = static_cast<int>(y.size());
     Vector x(n);
@@ -48,6 +67,13 @@ Vector giaiTamGiacTren(const Matrix& U, const Vector& y) {
     return x;
 }
 
+/**
+ * Giải hệ Ax = b qua phân tích LU (giải Ly = b rồi Ux = y)
+ * @param L Ma trận tam giác dưới từ phân tích LU
+ * @param U Ma trận tam giác trên từ phân tích LU
+ * @param b Véc-tơ hệ số tự do
+ * @return Véc-tơ nghiệm x
+ */
 Vector giaiLU(const Matrix& L, const Matrix& U, const Vector& b) {
     return giaiTamGiacTren(U, giaiTamGiacDuoi(L, b));
 }

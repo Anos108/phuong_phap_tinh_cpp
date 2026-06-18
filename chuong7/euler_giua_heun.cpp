@@ -7,6 +7,15 @@ struct Diem {
     double x, y;
 };
 
+/**
+ * Phương pháp Euler điểm giữa (dùng hệ số góc tại điểm giữa đoạn để cập nhật)
+ * @param f Hàm số f(x,y) trong phương trình vi phân y' = f(x,y)
+ * @param x0 Điểm ban đầu
+ * @param y0 Giá trị ban đầu y(x0)
+ * @param xEnd Điểm kết thúc
+ * @param n Số bước chia
+ * @return Danh sách các điểm (x_i, y_i) dọc theo nghiệm
+ */
 std::vector<Diem> eulerDiemGiua(std::function<double(double, double)> f,
                                 double x0, double y0, double xEnd, int n) {
     double h = (xEnd - x0) / n;
@@ -24,6 +33,15 @@ std::vector<Diem> eulerDiemGiua(std::function<double(double, double)> f,
     return result;
 }
 
+/**
+ * Phương pháp Heun (dự đoán bằng Euler, hiệu chỉnh bằng trung bình hai hệ số góc)
+ * @param f Hàm số f(x,y) trong phương trình vi phân y' = f(x,y)
+ * @param x0 Điểm ban đầu
+ * @param y0 Giá trị ban đầu y(x0)
+ * @param xEnd Điểm kết thúc
+ * @param n Số bước chia
+ * @return Danh sách các điểm (x_i, y_i) dọc theo nghiệm
+ */
 std::vector<Diem> heun(std::function<double(double, double)> f,
                        double x0, double y0, double xEnd, int n) {
     double h = (xEnd - x0) / n;

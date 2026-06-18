@@ -7,6 +7,12 @@ struct Spline {
     std::vector<double> x, a, b, c, d;
 };
 
+/**
+ * Xây dựng spline bậc 3 tự nhiên qua các điểm mốc (S''(x_0) = S''(x_n) = 0)
+ * @param x Mảng các điểm mốc (tăng dần)
+ * @param y Giá trị hàm tại các mốc
+ * @return Cấu trúc Spline chứa hệ số a, b, c, d trên từng đoạn
+ */
 Spline taoSplineTuNhien(const std::vector<double>& x, const std::vector<double>& y) {
     int n = static_cast<int>(x.size()) - 1;
     std::vector<double> h(n), alpha(n);
@@ -35,6 +41,12 @@ Spline taoSplineTuNhien(const std::vector<double>& x, const std::vector<double>&
     return {x, a, b, c, d};
 }
 
+/**
+ * Tính giá trị spline tại điểm xp (dùng đa thức bậc 3 trên đoạn chứa xp)
+ * @param s Cấu trúc spline đã xây dựng
+ * @param xp Điểm cần tính giá trị
+ * @return Giá trị S(xp)
+ */
 double giaTriSpline(const Spline& s, double xp) {
     int n = static_cast<int>(s.x.size()) - 1;
     int i = 0;
